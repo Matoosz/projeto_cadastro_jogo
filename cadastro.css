@@ -1,0 +1,111 @@
+/*RESET E FONTE PADRÃO*/
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Courier New', monospace; /* Fonte pixelada retrô */
+}
+
+/*FUNDO ESTILO CAMPO DE FUTEBOL PIXELADO*/
+body {
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: repeating-linear-gradient(
+    90deg,
+    #2e8b57,
+    #2e8b57 32px,
+    #3cb371 32px,
+    #3cb371 64px
+  ); /* listras do gramado */
+  image-rendering: pixelated; /* efeito pixel */
+  position: relative;
+}
+
+/* Borda do campo estilo pixel */
+body::before {
+  content: "";
+  position: absolute;
+  width: 80%;
+  height: 80%;
+  border: 6px solid #ffffff; /* branco pixel */
+  box-sizing: border-box;
+}
+
+.cabecalho h1{
+   font-family: 'Courier New', monospace;
+  
+}
+/*CONTAINER COM EFEITO VIDRO */
+.container {
+  background: #ffffff1a; /* vidro semi-transparente */
+  backdrop-filter: blur(15px);
+  border: 4px solid #ffffff; /* borda pixel */
+  padding: 80px;
+  border-radius: 50%; /* container circular */
+  text-align: center;
+  color: #ffffff;
+  animation: entrar 1s ease;
+  z-index: 1;
+}
+
+/* LOGIN / FORM*/
+.login {
+  padding: 25px;
+}
+
+/*INPUTS ESTILO PIXEL*/
+input {
+  display: block;
+  margin: 10px auto 20px;
+  padding: 12px;
+  width: 250px;
+  border: 2px solid #000; /* borda pixel */
+  border-radius: 10px;
+  outline: none;
+  background: #ffffff88; /* semi-transparente */
+  font-family: 'Courier New', monospace;
+}
+
+/* BOTÕES ESTILO PIXEL / RETRÔ */
+button {
+  padding: 15px 70px;
+  border: 3px solid #000; /* borda pixel preta */
+  border-radius: 30px;
+  background: #00ff88; /* verde pixel */
+  color: #000;
+  font-weight: bold;
+  cursor: pointer;
+  box-shadow: 4px 4px 0 #000; /* efeito pixel */
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+/* HOVER PIXELADO */
+button:hover {
+  transform: translate(-2px, -2px); /* efeito movimento pixel */
+  box-shadow: 6px 6px 0 #000, 0 0 10px #00ff88; /* glow retrô */
+}
+
+/* BOTÃO ATIVO / CLIQUE */
+button:active {
+  transform: translate(4px, 4px);
+  box-shadow: none;
+}
+
+/*ANIMAÇÃO ENTRADA*/
+@keyframes entrar {
+  from {
+    opacity: 0;
+    transform: translateY(50px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* CAMPOS OBRIGATÓRIOS*/
+.required-field {
+  color: red;
+}
